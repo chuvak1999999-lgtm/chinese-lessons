@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>快乐的新年! · Интерактивный урок китайского · 45 минут</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbf3e2; --paper2:#fffaf0; --ink:#40302a; --red:#bf3a2b; --red-d:#9c2f22;
+  --green:#2e6b4f; --green-l:#eaf3ea; --gold:#d9a441; --gold-l:#f7e8c8;
+  --line:#e6d5b8; --blue:#7fb6d9; --bad:#c0392b; --ok:#2e7d4f;
+}
+*{box-sizing:border-box; margin:0; padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Nunito',system-ui,sans-serif; color:var(--ink); background:var(--paper);
+  background-image:radial-gradient(#ffffff55 1.5px, transparent 1.5px); background-size:26px 26px;
+  min-height:100vh; padding-bottom:60px;
+}
+.zh{font-family:'Noto Sans SC',sans-serif}
+.zh-big{font-family:'Ma Shan Zheng','Noto Sans SC',cursive}
+.py{font-style:italic; color:#8a6d4a; font-size:.92em}
+button{font-family:inherit; cursor:pointer}
+input,textarea{font-family:inherit; color:var(--ink)}
+
+/* ---------- snow & lights ---------- */
+.snowflake{position:fixed; top:-20px; color:#bcd8ea; pointer-events:none; z-index:1;
+  animation:fall linear infinite; text-shadow:0 0 6px #fff; user-select:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.lights{display:flex; justify-content:center; gap:16px; padding:6px 0 0; flex-wrap:wrap}
+.bulb{width:10px; height:10px; border-radius:50%; animation:tw 1.6s ease-in-out infinite alternate}
+.bulb:nth-child(4n+1){background:#e74c3c; box-shadow:0 0 8px #e74c3c}
+.bulb:nth-child(4n+2){background:#f1c40f; box-shadow:0 0 8px #f1c40f; animation-delay:.4s}
+.bulb:nth-child(4n+3){background:#2ecc71; box-shadow:0 0 8px #2ecc71; animation-delay:.8s}
+.bulb:nth-child(4n+4){background:#3498db; box-shadow:0 0 8px #3498db; animation-delay:1.2s}
+@keyframes tw{from{opacity:.45}to{opacity:1}}
+
+/* ---------- header ---------- */
+header.app{position:sticky; top:0; z-index:50; background:linear-gradient(#fffaf0f2,#fbf3e2f2);
+  backdrop-filter:blur(6px); border-bottom:2px solid var(--line); box-shadow:0 4px 14px #00000012}
+.head-in{max-width:1060px; margin:0 auto; padding:8px 16px 10px; display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.brand{display:flex; flex-direction:column; line-height:1.1; margin-right:auto}
+.brand .t{font-family:'Ma Shan Zheng',cursive; color:var(--red); font-size:1.7rem}
+.brand .s{font-size:.72rem; font-weight:700; letter-spacing:.06em; color:var(--green); text-transform:uppercase}
+.hchip{background:var(--paper2); border:2px solid var(--line); border-radius:999px; padding:6px 14px;
+  font-weight:800; font-size:.95rem; display:flex; align-items:center; gap:6px}
+#timer{font-variant-numeric:tabular-nums; min-width:64px; justify-content:center}
+#timer.low{border-color:var(--red); color:var(--red); animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.iconbtn{border:2px solid var(--line); background:var(--paper2); border-radius:999px; width:38px; height:38px; font-size:1.05rem}
+.iconbtn:hover{border-color:var(--gold)}
+
+/* ---------- tabs ---------- */
+.tabbar{max-width:1060px; margin:14px auto 0; padding:0 16px; display:flex; gap:8px; flex-wrap:wrap}
+.tab{border:2px solid var(--line); background:var(--paper2); border-radius:14px 14px 0 0; padding:10px 16px;
+  font-weight:800; font-size:.95rem; color:#7a6a55; border-bottom:none}
+.tab.active{background:var(--red); color:#fff; border-color:var(--red-d)}
+.tab:not(.active):hover{background:var(--gold-l)}
+
+main{max-width:1060px; margin:0 auto; padding:0 16px}
+.panel{display:none; background:var(--paper2); border:2px solid var(--line); border-radius:0 16px 16px 16px;
+  padding:22px; box-shadow:0 8px 24px #00000010; position:relative; z-index:2}
+.panel.active{display:block}
+
+/* ---------- common ---------- */
+.ribbon{display:inline-flex; align-items:center; gap:8px; background:linear-gradient(#f9ecd2,#f0dcb4);
+  border:1.5px solid #e0c48e; border-radius:10px; padding:7px 16px; font-weight:800; color:var(--red-d);
+  font-size:1.05rem; box-shadow:0 2px 0 #d8b97e; margin:18px 0 12px}
+.ribbon:first-child{margin-top:0}
+.sub{color:#8a7658; font-size:.9rem; margin:-6px 0 12px}
+.btn{border:none; border-radius:12px; padding:10px 18px; font-weight:800; font-size:.95rem;
+  background:var(--green); color:#fff; box-shadow:0 3px 0 #1d4a36; transition:transform .12s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(1px); box-shadow:none}
+.btn.red{background:var(--red); box-shadow:0 3px 0 var(--red-d)}
+.btn.ghost{background:var(--paper2); color:var(--green); border:2px solid var(--green); box-shadow:none}
+.btn.small{padding:6px 12px; font-size:.85rem; border-radius:10px}
+.btn:disabled{opacity:.45; cursor:default; transform:none}
+.tip{background:#eef6ff; border:1.5px dashed var(--blue); border-radius:12px; padding:10px 14px;
+  font-size:.88rem; color:#33566b; margin:10px 0 16px}
+.tip b{color:#22405a}
+.cardbox{background:#fff; border:2px solid var(--line); border-radius:16px; padding:16px; margin-bottom:14px}
+.row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+.spk{border:none; background:var(--gold-l); border-radius:50%; width:34px; height:34px; font-size:1rem; flex:none}
+.spk:hover{background:var(--gold)}
+textarea,input[type=text]{width:100%; border:2px solid var(--line); border-radius:10px; padding:9px 12px;
+  font-size:1rem; background:#fffdf7; outline:none}
+textarea:focus,input[type=text]:focus{border-color:var(--gold)}
+textarea{min-height:64px; resize:vertical}
+.ok-t{color:var(--ok); font-weight:800}
+.bad-t{color:var(--bad); font-weight:800}
+.shake{animation:shk .4s}
+@keyframes shk{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+
+/* ---------- lesson ---------- */
+.welcome{background:linear-gradient(135deg,#fff6e6,#ffe9e0); border:2px solid var(--gold);
+  border-radius:16px; padding:18px; margin-bottom:18px; display:flex; gap:16px; align-items:center; flex-wrap:wrap}
+.welcome h2{font-family:'Ma Shan Zheng',cursive; color:var(--red); font-size:1.6rem}
+.plan{display:flex; gap:6px; flex-wrap:wrap; margin-top:8px}
+.plan span{background:#fff; border:1.5px solid var(--line); border-radius:999px; padding:3px 10px; font-size:.78rem; font-weight:700}
+.steps{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px}
+.step-pill{border:2px solid var(--line); background:#fff; border-radius:999px; padding:7px 13px; font-weight:800; font-size:.83rem; color:#7a6a55}
+.step-pill.active{background:var(--green); border-color:var(--green); color:#fff}
+.step-pill small{opacity:.75; font-weight:700}
+.stepnav{display:flex; justify-content:space-between; margin-top:20px; gap:10px}
+
+/* greetings */
+.greet-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px}
+.greet{background:#fff; border:2px solid var(--line); border-radius:14px; padding:12px 14px; display:flex; gap:10px; align-items:center}
+.greet .zh{font-size:1.35rem; font-weight:700}
+.greet .ru{font-size:.85rem; color:#6d5b45}
+.greet.done{border-color:var(--ok); background:var(--green-l)}
+.greet .mark{margin-left:auto}
+
+/* flashcards */
+.modebar{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px}
+.modebtn{border:2px solid var(--line); background:#fff; border-radius:999px; padding:8px 14px; font-weight:800; font-size:.88rem}
+.modebtn.active{background:var(--gold); border-color:#b9832a; color:#fff}
+.fc-stage{display:flex; flex-direction:column; align-items:center; gap:12px}
+.flip{width:min(420px,100%); height:270px; perspective:1100px; cursor:pointer}
+.flip-in{position:relative; width:100%; height:100%; transform-style:preserve-3d; transition:transform .55s}
+.flip.flipped .flip-in{transform:rotateY(180deg)}
+.face{position:absolute; inset:0; backface-visibility:hidden; border-radius:18px; border:2.5px solid var(--gold);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:16px; text-align:center}
+.face.front{background:linear-gradient(#fffdf6,#fdf1da)}
+.face.back{background:linear-gradient(#eef7ee,#dff0e2); transform:rotateY(180deg); border-color:var(--green)}
+.face .em{font-size:2.6rem}
+.face .w{font-family:'Noto Sans SC'; font-size:2.6rem; font-weight:700}
+.face .p{font-size:1.25rem; font-style:italic; color:#8a6d4a}
+.face .r{font-size:1.15rem; font-weight:800; color:var(--green)}
+.face .ex{font-size:.9rem; color:#5c4a35; border-top:1px dashed #b9d3b9; padding-top:8px; margin-top:4px}
+.fc-ctrl{display:flex; gap:8px; flex-wrap:wrap; justify-content:center}
+.fc-prog{font-weight:800; color:#8a7658; font-size:.9rem}
+.knowbar{display:flex; gap:8px}
+.quizopt{display:block; width:100%; text-align:left; background:#fff; border:2px solid var(--line);
+  border-radius:12px; padding:11px 14px; margin-bottom:8px; font-size:1.05rem; font-weight:700}
+.quizopt:hover:not(:disabled){border-color:var(--gold); background:var(--gold-l)}
+.quizopt.ok{border-color:var(--ok); background:var(--green-l)}
+.quizopt.bad{border-color:var(--bad); background:#fdecea}
+.quizopt:disabled{cursor:default}
+.qprompt{font-size:1.5rem; font-weight:800; text-align:center; margin-bottom:14px}
+.pairs{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.pairbtn{border:2px solid var(--line); background:#fff; border-radius:12px; padding:12px 8px; font-weight:700; font-size:1.05rem; min-height:52px}
+.pairbtn .zh{font-size:1.2rem}
+.pairbtn.sel{border-color:var(--gold); background:var(--gold-l)}
+.pairbtn.done{border-color:var(--ok); background:var(--green-l); opacity:.65; cursor:default}
+.bigscore{font-size:1.3rem; font-weight:800; text-align:center; padding:14px}
+
+/* reading */
+.readline{background:#fff; border:2px solid var(--line); border-radius:12px; padding:10px 14px; margin-bottom:8px; display:flex; gap:10px; align-items:flex-start}
+.readline .zh{font-size:1.2rem; line-height:1.7}
+.togglebar{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:12px; font-weight:700; font-size:.9rem}
+.togglebar label{display:flex; gap:6px; align-items:center; cursor:pointer}
+.tfrow{display:flex; gap:10px; align-items:center; background:#fff; border:2px solid var(--line); border-radius:12px; padding:10px 14px; margin-bottom:8px; flex-wrap:wrap}
+.tfrow .zh{font-size:1.1rem; flex:1; min-width:200px}
+.tfbtn{border:2px solid var(--line); background:#fff; border-radius:10px; padding:6px 14px; font-weight:800}
+.tfbtn.ok{border-color:var(--ok); background:var(--green-l); color:var(--ok)}
+.tfbtn.bad{border-color:var(--bad); background:#fdecea; color:var(--bad)}
+.why{width:100%; font-size:.85rem; color:#6d5b45}
+.ordergrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px}
+.ordertile{position:relative; background:#fff; border:2px solid var(--line); border-radius:14px; padding:16px 10px 12px; text-align:center; font-weight:700}
+.ordertile .em{font-size:2.2rem; display:block}
+.ordertile .num{position:absolute; top:-10px; left:-8px; width:30px; height:30px; border-radius:50%;
+  background:var(--red); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 5px #0003}
+.model{background:var(--green-l); border:1.5px dashed var(--green); border-radius:12px; padding:10px 14px; margin-top:8px; font-size:.95rem}
+
+/* grammar */
+.gramitem{border:2px solid var(--line); border-radius:14px; margin-bottom:10px; background:#fff; overflow:hidden}
+.ghead{width:100%; text-align:left; background:linear-gradient(#fdf6e6,#f7ead0); border:none; padding:13px 16px;
+  font-weight:800; font-size:1.02rem; display:flex; gap:10px; align-items:center; color:var(--red-d)}
+.ghead .arr{margin-left:auto; transition:transform .25s}
+.gramitem.open .ghead .arr{transform:rotate(90deg)}
+.gbody{display:none; padding:14px 16px}
+.gramitem.open .gbody{display:block}
+.formula{background:var(--gold-l); border-radius:10px; padding:8px 12px; font-weight:800; display:inline-block; margin-bottom:10px}
+.exrow{display:flex; gap:10px; align-items:center; padding:7px 0; border-bottom:1px dashed var(--line)}
+.exrow .zh{font-size:1.1rem; font-weight:700}
+.exrow .ru{font-size:.85rem; color:#6d5b45}
+.drill{background:#fdf8ec; border:1.5px solid var(--line); border-radius:12px; padding:12px; margin-top:10px}
+.drill .q{font-weight:800; margin-bottom:8px}
+.opt{display:block; width:100%; text-align:left; background:#fff; border:2px solid var(--line); border-radius:10px;
+  padding:8px 12px; margin-bottom:6px; font-weight:700}
+.opt.ok{border-color:var(--ok); background:var(--green-l)}
+.opt.bad{border-color:var(--bad); background:#fdecea}
+
+/* practice */
+.matchwrap{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.uchips{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0}
+.uchip{border:2px solid var(--green); background:var(--green-l); border-radius:999px; padding:7px 14px; font-weight:700; font-size:1.05rem; font-family:'Noto Sans SC'}
+.uchip:hover{background:#d8ecd8}
+.answerline{min-height:48px; border:2px dashed var(--gold); border-radius:12px; padding:8px; display:flex; gap:8px; flex-wrap:wrap; background:#fffdf6; margin-bottom:8px}
+.answerline .uchip{background:var(--gold-l); border-color:var(--gold)}
+.wishrow{display:flex; gap:8px; align-items:center; margin-bottom:10px; flex-wrap:wrap}
+.wishrow .start{font-family:'Noto Sans SC'; font-weight:700; font-size:1.1rem; white-space:nowrap}
+.wishrow input{flex:1; min-width:180px}
+.bank{display:flex; gap:6px; flex-wrap:wrap; margin:10px 0}
+.bankchip{border:1.5px solid var(--blue); background:#eef6ff; border-radius:999px; padding:5px 12px; font-size:.92rem; font-family:'Noto Sans SC'; font-weight:700}
+.bankchip:hover{background:#dceefc}
+.cardpreview{background:linear-gradient(#fffdf4,#fdf3dc); border:3px double var(--gold); border-radius:16px;
+  padding:20px 24px; font-family:'Noto Sans SC'; font-size:1.15rem; line-height:2; position:relative; margin-top:12px}
+.cardpreview::before{content:'🎀'; position:absolute; top:-16px; left:50%; transform:translateX(-50%); font-size:1.6rem}
+.cardpreview .corner{position:absolute; font-size:1.3rem}
+
+/* word hunt */
+.huntgrid{display:grid; grid-template-columns:repeat(9,1fr); gap:4px; max-width:460px; margin:0 auto}
+.cell{aspect-ratio:1; border:1.5px solid #cfe0cf; background:#fff; border-radius:8px; font-family:'Noto Sans SC';
+  font-weight:700; font-size:clamp(.95rem,3.4vw,1.35rem); display:flex; align-items:center; justify-content:center; padding:0}
+.cell:hover{background:var(--gold-l)}
+.cell.anchor{background:var(--gold); color:#fff; border-color:#b9832a}
+.cell.found{background:var(--green); color:#fff; border-color:var(--green); cursor:default}
+.cell.bad{background:#fdecea; border-color:var(--bad)}
+.cell.hint{animation:pulse .5s 3; background:var(--gold-l); border-color:var(--gold)}
+.wordchips{display:flex; gap:6px; flex-wrap:wrap; justify-content:center; margin-top:14px}
+.wchip{border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:4px 12px; font-family:'Noto Sans SC'; font-weight:700}
+.wchip.found{background:var(--green-l); border-color:var(--ok); color:var(--ok); text-decoration:line-through}
+
+/* wrap & homework */
+.statgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin-bottom:14px}
+.stat{background:#fff; border:2px solid var(--line); border-radius:14px; padding:14px; text-align:center}
+.stat .n{font-size:1.7rem; font-weight:800; color:var(--red)}
+.stat .l{font-size:.8rem; font-weight:700; color:#8a7658}
+.hwtask{background:#fff; border:2px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:12px}
+.hwtask .h{display:flex; gap:10px; align-items:flex-start; font-weight:800}
+.hwtask input[type=checkbox]{width:20px; height:20px; margin-top:2px; accent-color:var(--green); flex:none}
+.hwtask .body{margin-top:10px; padding-left:30px}
+.hwtask.done{border-color:var(--ok); background:var(--green-l)}
+footer{max-width:1060px; margin:26px auto 0; text-align:center; color:#a08a68; font-size:.85rem; font-weight:700}
+footer .zh-big{color:var(--red); font-size:1.1rem}
+
+/* toast */
+#toasts{position:fixed; bottom:18px; left:50%; transform:translateX(-50%); z-index:200; display:flex; flex-direction:column; gap:8px; align-items:center}
+.toast{background:var(--ink); color:#fff; border-radius:999px; padding:10px 20px; font-weight:800; font-size:.92rem;
+  box-shadow:0 6px 18px #0004; animation:tin .3s}
+@keyframes tin{from{opacity:0; transform:translateY(12px)}}
+
+@media (max-width:640px){
+  .panel{padding:14px}
+  .brand .t{font-size:1.3rem}
+  .pairs,.matchwrap{grid-template-columns:1fr 1fr}
+  .face .w{font-size:2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .snowflake{display:none}
+  *{animation:none!important; transition:none!important}
+}
+@media print{
+  body{background:#fff}
+  .snowflake,header.app,.tabbar,.panel:not(#tab-hw),footer,#toasts,.no-print{display:none!important}
+  #tab-hw{display:block!important; border:none; box-shadow:none; padding:0}
+  .hwtask{break-inside:avoid; border-color:#999}
+  textarea{border:1px solid #999}
+}
+</style>
+</head>
+<body>
+
+<header class="app">
+  <div class="lights" id="lights"></div>
+  <div class="head-in">
+    <div class="brand">
+      <span class="t zh-big">快乐的新年！</span>
+      <span class="s">Счастливого Нового года · урок 45 мин</span>
+    </div>
+    <div class="hchip" id="timer" title="Таймер урока">45:00</div>
+    <button class="iconbtn" id="timerBtn" title="Старт / пауза таймера">▶</button>
+    <div class="hchip" title="Звёзды за задания">⭐ <span id="stars">0</span></div>
+    <button class="iconbtn" id="sndBtn" title="Звук вкл/выкл">🔊</button>
+    <button class="iconbtn" id="resetBtn" title="Сбросить весь прогресс">↺</button>
+  </div>
+</header>
+
+<nav class="tabbar">
+  <button class="tab active" data-tab="lesson">🎓 Урок · 45 мин</button>
+  <button class="tab" data-tab="cards">🃏 Карточки слов</button>
+  <button class="tab" data-tab="gram">📐 Грамматика</button>
+  <button class="tab" data-tab="hw">📝 Домашнее задание</button>
+</nav>
+
+<main>
+  <!-- ================= LESSON ================= -->
+  <section class="panel active" id="tab-lesson">
+    <div class="welcome">
+      <div style="font-size:2.6rem">🎄</div>
+      <div style="flex:1; min-width:220px">
+        <h2 class="zh-big">我的新年计划！</h2>
+        <div style="font-weight:700">Урок для одного ученика · 45 минут · уровень HSK 1–2</div>
+        <div class="plan">
+          <span>1 Разминка · 3′</span><span>2 Слова · 8′</span><span>3 Чтение · 8′</span>
+          <span>4 Грамматика · 8′</span><span>5 Практика · 10′</span><span>6 Игра · 5′</span><span>7 Итоги · 3′</span>
+        </div>
+      </div>
+      <button class="btn red" id="startLesson">▶ Начать урок (45:00)</button>
+    </div>
+    <div class="steps" id="stepPills"></div>
+    <div id="stepBody"></div>
+    <div class="stepnav">
+      <button class="btn ghost" id="prevStep">← Назад</button>
+      <button class="btn" id="nextStep">Дальше →</button>
+    </div>
+  </section>
+
+  <!-- ================= CARDS ================= -->
+  <section class="panel" id="tab-cards">
+    <div class="ribbon">🃏 Карточки слов · 12 слов Нового года</div>
+    <p class="sub">Пиньинь + перевод + пример. Четыре режима тренировки памяти. 🔊 — китайская озвучка браузера.</p>
+    <div id="cardsMount"></div>
+  </section>
+
+  <!-- ================= GRAMMAR ================= -->
+  <section class="panel" id="tab-gram">
+    <div class="ribbon">📐 Грамматика урока · 6 правил</div>
+    <p class="sub">Открой правило, прочитай примеры и ответь на 2 мини-вопроса. За правильные ответы — ⭐.</p>
+    <div id="gramMount"></div>
+  </section>
+
+  <!-- ================= HOMEWORK ================= -->
+  <section class="panel" id="tab-hw">
+    <div class="ribbon">📝 Домашнее задание · 新年快乐！</div>
+    <p class="sub">Отмечай выполненное галочкой — прогресс сохраняется. Ответы можно писать пиньинем или иероглифами.</p>
+    <div class="row no-print" style="margin-bottom:14px">
+      <button class="btn red" id="printHW">🖨 Распечатать домашку</button>
+      <button class="btn ghost" id="hwToCards">🃏 Тренировать слова</button>
+    </div>
+    <div id="hwMount"></div>
+  </section>
+</main>
+
+<footer>
+  <span class="zh-big">Китай без паники</span> · интерактивный урок по мотивам новогодних рабочих листов · 加油！
+</footer>
+<div id="toasts"></div>
+
+<script>
+(function(){
+'use strict';
+/* ================= DATA ================= */
+const WORDS=[
+ {zh:'新年',py:'xīnnián',ru:'Новый год',em:'🎉',ex:['新年快乐！','Xīnnián kuàilè!','С Новым годом!']},
+ {zh:'礼物',py:'lǐwù',ru:'подарок',em:'🎁',ex:['我收到了一个礼物。','Wǒ shōudào le yí ge lǐwù.','Я получил подарок.']},
+ {zh:'圣诞树',py:'shèngdànshù',ru:'новогодняя ёлка',em:'🎄',ex:['妹妹在装饰圣诞树。','Mèimei zài zhuāngshì shèngdànshù.','Сестра наряжает ёлку.']},
+ {zh:'雪人',py:'xuěrén',ru:'снеговик',em:'⛄',ex:['我们一起堆雪人。','Wǒmen yìqǐ duī xuěrén.','Мы вместе лепим снеговика.']},
+ {zh:'雪花',py:'xuěhuā',ru:'снежинка',em:'❄️',ex:['我欣赏雪花。','Wǒ xīnshǎng xuěhuā.','Я любуюсь снежинками.']},
+ {zh:'烟花',py:'yānhuā',ru:'фейерверк',em:'🎆',ex:['我想看烟花。','Wǒ xiǎng kàn yānhuā.','Я хочу посмотреть фейерверк.']},
+ {zh:'彩灯',py:'cǎidēng',ru:'гирлянда, огоньки',em:'✨',ex:['他们挂了彩灯。','Tāmen guà le cǎidēng.','Они повесили гирлянды.']},
+ {zh:'贺卡',py:'hèkǎ',ru:'поздравительная открытка',em:'💌',ex:['我写贺卡。','Wǒ xiě hèkǎ.','Я пишу открытку.']},
+ {zh:'钟声',py:'zhōngshēng',ru:'звон часов, бой курантов',em:'🔔',ex:['我们一起听钟声。','Wǒmen yìqǐ tīng zhōngshēng.','Мы вместе слушаем бой часов.']},
+ {zh:'愿望',py:'yuànwàng',ru:'желание',em:'🌠',ex:['我写下愿望。','Wǒ xiěxià yuànwàng.','Я записываю желание.']},
+ {zh:'派对',py:'pàiduì',ru:'вечеринка',em:'🥳',ex:['我想参加派对。','Wǒ xiǎng cānjiā pàiduì.','Я хочу пойти на вечеринку.']},
+ {zh:'倒计时',py:'dàojìshí',ru:'обратный отсчёт',em:'⏰',ex:['我们一起倒计时。','Wǒmen yìqǐ dàojìshí.','Мы вместе ведём обратный отсчёт.']}
+];
+const GREET=[
+ {zh:'新年快乐',py:'xīnnián kuàilè',ru:'С Новым годом!'},
+ {zh:'身体健康',py:'shēntǐ jiànkāng',ru:'Здоровья!'},
+ {zh:'天天开心',py:'tiāntiān kāixīn',ru:'Радости каждый день!'},
+ {zh:'学习进步',py:'xuéxí jìnbù',ru:'Успехов в учёбе!'},
+ {zh:'心想事成',py:'xīnxiǎng shìchéng',ru:'Пусть задуманное сбудется!'},
+ {zh:'万事如意',py:'wànshì rúyì',ru:'Удачи во всём!'}
+];
+const READ=[
+ {zh:'今天是十二月三十一日。小明和妹妹很开心。',py:"Jīntiān shì shí'èr yuè sānshíyī rì. Xiǎomíng hé mèimei hěn kāixīn.",ru:'Сегодня 31 декабря. Сяомин и его младшая сестра очень рады.'},
+ {zh:'上午，他们一起装饰圣诞树，还挂了彩灯。',py:'Shàngwǔ, tāmen yìqǐ zhuāngshì shèngdànshù, hái guà le cǎidēng.',ru:'Утром они вместе наряжают ёлку и вешают гирлянды.'},
+ {zh:'下午，他们在外面堆雪人。',py:'Xiàwǔ, tāmen zài wàimiàn duī xuěrén.',ru:'Днём они лепят снеговика на улице.'},
+ {zh:'晚上，全家人一起吃饭。小明收到了一个礼物，是一本新书。',py:'Wǎnshang, quánjiārén yìqǐ chīfàn. Xiǎomíng shōudào le yí ge lǐwù, shì yì běn xīn shū.',ru:'Вечером вся семья ужинает вместе. Сяомин получает подарок — новую книгу.'},
+ {zh:'十二点，他们一起倒计时，看烟花。',py:"Shí'èr diǎn, tāmen yìqǐ dàojìshí, kàn yānhuā.",ru:'В 12 часов они вместе ведут обратный отсчёт и смотрят фейерверк.'},
+ {zh:'小明的新年愿望是天天开心，好好学习中文。',py:'Xiǎomíng de xīnnián yuànwàng shì tiāntiān kāixīn, hǎohǎo xuéxí Zhōngwén.',ru:'Новогоднее желание Сяомина — радоваться каждый день и хорошо учить китайский.'}
+];
+const TF=[
+ {s:'今天是十二月三十一日。',a:true,why:'Верно: в тексте «сегодня 31 декабря».'},
+ {s:'他们上午堆雪人。',a:false,why:'Неверно: утром (上午) наряжали ёлку, снеговика лепили днём (下午).'},
+ {s:'小明收到了一本新书。',a:true,why:'Верно: подарок — новая книга (一本新书).'},
+ {s:'小明不想学习中文。',a:false,why:'Неверно: его желание —好好学习中文, «хорошо учить китайский».'}
+];
+const ORDER=[
+ {zh:'看烟花',ru:'смотреть фейерверк',em:'🎆',n:4},
+ {zh:'装饰圣诞树',ru:'наряжать ёлку',em:'🎄',n:1},
+ {zh:'收礼物',ru:'получать подарок',em:'🎁',n:3},
+ {zh:'堆雪人',ru:'лепить снеговика',em:'⛄',n:2}
+];
+const QA=[
+ {q:'小明和妹妹上午做了什么？',ru:'Что Сяомин и сестра делали утром?',m:'他们上午一起装饰圣诞树，还挂了彩灯。',mp:'Tāmen shàngwǔ yìqǐ zhuāngshì shèngdànshù, hái guà le cǎidēng.',mr:'Утром они вместе наряжали ёлку и повесили гирлянды.'},
+ {q:'小明收到了什么礼物？',ru:'Какой подарок получил Сяомин?',m:'小明收到了一本新书。',mp:'Xiǎomíng shōudào le yì běn xīn shū.',mr:'Сяомин получил новую книгу.'},
+ {q:'小明的新年愿望是什么？',ru:'Какое новогоднее желание у Сяомина?',m:'他的新年愿望是天天开心，好好学习中文。',mp:'Tā de xīnnián yuànwàng shì tiāntiān kāixīn, hǎohǎo xuéxí Zhōngwén.',mr:'Его желание — радоваться каждый день и хорошо учить китайский.'}
+];
+const MATCH=[
+ {title:'Раунд 1 · глагол + слово (лист «Мои планы»)',pairs:[
+  {v:'装饰',vp:'zhuāngshì',vr:'украшать',n:'圣诞树',np:'shèngdànshù',nr:'ёлка'},
+  {v:'欣赏',vp:'xīnshǎng',vr:'любоваться',n:'雪花',np:'xuěhuā',nr:'снежинки'},
+  {v:'听',vp:'tīng',vr:'слушать',n:'钟声',np:'zhōngshēng',nr:'бой часов'},
+  {v:'写下',vp:'xiěxià',vr:'записать',n:'愿望',np:'yuànwàng',nr:'желание'},
+  {v:'参加',vp:'cānjiā',vr:'участвовать',n:'派对',np:'pàiduì',nr:'вечеринка'},
+  {v:'一起',vp:'yìqǐ',vr:'вместе',n:'倒计时',np:'dàojìshí',nr:'обратный отсчёт'}]},
+ {title:'Раунд 2 · глагол + слово (лист «Слова»)',pairs:[
+  {v:'过',vp:'guò',vr:'праздновать',n:'新年',np:'xīnnián',nr:'Новый год'},
+  {v:'收',vp:'shōu',vr:'получать',n:'礼物',np:'lǐwù',nr:'подарок'},
+  {v:'堆',vp:'duī',vr:'лепить',n:'雪人',np:'xuěrén',nr:'снеговик'},
+  {v:'看',vp:'kàn',vr:'смотреть',n:'烟花',np:'yānhuā',nr:'фейерверк'},
+  {v:'挂',vp:'guà',vr:'вешать',n:'彩灯',np:'cǎidēng',nr:'гирлянда'},
+  {v:'写',vp:'xiě',vr:'писать',n:'贺卡',np:'hèkǎ',nr:'открытка'}]}
+];
+const UNSCR=[
+ {parts:['烟花','我','看','想'],ans:'我想看烟花',py:'Wǒ xiǎng kàn yānhuā.',ru:'Я хочу посмотреть фейерверк.'},
+ {parts:['一起','我们','雪人','堆'],ans:'我们一起堆雪人',py:'Wǒmen yìqǐ duī xuěrén.',ru:'Мы вместе лепим снеговика.'},
+ {parts:['圣诞树','妹妹','在','装饰'],ans:'妹妹在装饰圣诞树',py:'Mèimei zài zhuāngshì shèngdànshù.',ru:'Сестра (сейчас) наряжает ёлку.'}
+];
+const BANK=['身体健康','天天开心','学习进步','去旅行','学好中文','多看书','交新朋友','做运动','帮助别人'];
+const WISHES=[
+ {k:'w1',start:'我希望自己',ru:'Я надеюсь, что я…'},
+ {k:'w2',start:'我希望爸爸妈妈',ru:'Я надеюсь, что мама и папа…'},
+ {k:'w3',start:'我希望我的朋友',ru:'Я надеюсь, что мой друг…'},
+ {k:'w4',start:'新的一年，我想',ru:'В новом году я хочу…'}
+];
+const GRAM=[
+ {t:'想 + глагол — «хотеть сделать»',f:'想 + V',
+  e:'Ставь 想 прямо перед глаголом. Отрицание — 不想. О себе и своих действиях.',
+  ex:[['我想看烟花。','Wǒ xiǎng kàn yānhuā.','Я хочу посмотреть фейерверк.'],
+      ['我想去旅行。','Wǒ xiǎng qù lǚxíng.','Я хочу поехать путешествовать.'],
+      ['我不想堆雪人。','Wǒ bù xiǎng duī xuěrén.','Я не хочу лепить снеговика.']],
+  d:[{q:'«Я хочу посмотреть фейерверк.»',o:['我想看烟花。','我看想烟花。','我在看烟花。'],a:0,w:'想 стоит перед глаголом: 想 + 看.'},
+     {q:'我___去旅行。(хочу)',o:['想','在','了'],a:0,w:'«Хочу» = 想 + глагол.'}]},
+ {t:'希望 + (кто) + … — «надеяться, чтобы»',f:'希望 + кто + …',
+  e:'Когда желаешь чего-то ДРУГОМУ человеку (или себе «в целом»), используй 希望. После него может идти целое предложение.',
+  ex:[['我希望爸爸妈妈身体健康。','Wǒ xīwàng bàba māma shēntǐ jiànkāng.','Надеюсь, мама и папа будут здоровы.'],
+      ['我希望朋友天天开心。','Wǒ xīwàng péngyou tiāntiān kāixīn.','Надеюсь, друг будет рад каждый день.'],
+      ['我希望自己学习进步。','Wǒ xīwàng zìjǐ xuéxí jìnbù.','Надеюсь, что буду успевать в учёбе.']],
+  d:[{q:'我希望爸爸妈妈___。',o:['身体健康','堆雪人','派对'],a:0,w:'Желаем родителям здоровья — 身体健康.'},
+     {q:'«Надеюсь, мой друг будет рад каждый день.»',o:['我希望朋友天天开心。','我想朋友天天开心。','我希望在朋友天天开心。'],a:0,w:'Желание для другого человека — 希望.'}]},
+ {t:'在 + глагол — действие происходит сейчас',f:'在 + V',
+  e:'妹妹在装饰圣诞树 — сестра СЕЙЧАС наряжает ёлку. Не путай: 在 + место = «в/на» (在外面 — на улице).',
+  ex:[['妹妹在装饰圣诞树。','Mèimei zài zhuāngshì shèngdànshù.','Сестра наряжает ёлку (сейчас).'],
+      ['他们在堆雪人。','Tāmen zài duī xuěrén.','Они лепят снеговика (сейчас).'],
+      ['他们在外面堆雪人。','Tāmen zài wàimiàn duī xuěrén.','Они лепят снеговика на улице.']],
+  d:[{q:'妹妹___装饰圣诞树。(сейчас)',o:['在','想','了'],a:0,w:'Процесс «сейчас» — 在 + глагол.'},
+     {q:'«Они (сейчас) лепят снеговика.»',o:['他们在堆雪人。','他们了堆雪人。','他们想堆雪人。'],a:0,w:'想 = «хотят», а по смыслу нужно «сейчас лепят» — 在.'}]},
+ {t:'一起 + глагол — «вместе»',f:'кто + 一起 + V',
+  e:'一起 ставится ПОСЛЕ подлежащего и ПЕРЕД глаголом: 我们一起堆雪人.',
+  ex:[['我们一起堆雪人。','Wǒmen yìqǐ duī xuěrén.','Мы вместе лепим снеговика.'],
+      ['他们一起倒计时。','Tāmen yìqǐ dàojìshí.','Они вместе ведут обратный отсчёт.'],
+      ['全家人一起吃饭。','Quánjiārén yìqǐ chīfàn.','Вся семья ужинает вместе.']],
+  d:[{q:'Выбери правильный порядок:',o:['我们一起堆雪人。','我们堆雪人一起。','一起我们堆雪人。'],a:0,w:'一起 — между «кто» и глаголом.'},
+     {q:'他们___倒计时。',o:['一起','很','是'],a:0,w:'«Вместе ведут отсчёт» — 一起倒计时.'}]},
+ {t:'Частица 了 — действие завершилось',f:'V + 了',
+  e:'小明收到了一个礼物 — Сяомин ПОЛУЧИЛ подарок. Важно: в отрицании 没 частица 了 НЕ ставится!',
+  ex:[['小明收到了一个礼物。','Xiǎomíng shōudào le yí ge lǐwù.','Сяомин получил подарок.'],
+      ['他们挂了彩灯。','Tāmen guà le cǎidēng.','Они повесили гирлянды.'],
+      ['他没收到礼物。','Tā méi shōudào lǐwù.','Он не получил подарок. (без 了!)']],
+  d:[{q:'小明收到___一个礼物。',o:['了','在','想'],a:0,w:'Действие завершилось — 了 после глагола.'},
+     {q:'«Он не получил подарок.»',o:['他没收到礼物。','他不收到了礼物。','他没收到了礼物。'],a:0,w:'Отрицание: 没 + глагол, 了 убираем.'}]},
+ {t:'Порядок слов + 是 + счётные слова',f:'кто + когда + где + с кем + V',
+  e:'Время ставится после подлежащего (или в начало). 是 соединяет «что есть что»: 礼物是一本新书. Книги считаем словом 本, предметы — 个.',
+  ex:[['他们上午一起装饰圣诞树。','Tāmen shàngwǔ yìqǐ zhuāngshì shèngdànshù.','Утром они вместе наряжают ёлку.'],
+      ['今天是十二月三十一日。','Jīntiān shì shí’èr yuè sānshíyī rì.','Сегодня 31 декабря.'],
+      ['礼物是一本新书。','Lǐwù shì yì běn xīn shū.','Подарок — новая книга.']],
+  d:[{q:'Выбери правильный порядок:',o:['他们上午一起装饰圣诞树。','他们一起上午装饰圣诞树。','上午一起他们装饰圣诞树。'],a:0,w:'Сначала «кто», потом «когда», потом «с кем», потом глагол.'},
+     {q:'礼物是一___新书。',o:['本','个','只'],a:0,w:'Книги — счётное слово 本.'}]}
+];
+const GRID=['圆烟夜乐红冬小门光','日花手钟木水火礼雪','新冬开声春开红物花','年白水快光星开天木','金开冬雪派对火小门','小红光人山彩白金心','天月红亮红灯手火光','水冬小日冬贺卡水红','圣诞树倒计时愿望天'];
+const HW_TEXTS=[
+ {k:'g1',label:'目标一 (цель 1):',model:'我想多看书。 — Я хочу больше читать.'},
+ {k:'g2',label:'目标二 (цель 2):',model:'我希望学习进步。 — Надеюсь на успехи в учёбе.'},
+ {k:'g3',label:'目标三 (цель 3):',model:'我想去旅行。 — Я хочу поехать путешествовать.'},
+ {k:'s1',label:'Предложение с 想:',model:'我想看烟花。 — Я хочу посмотреть фейерверк.'},
+ {k:'s2',label:'Предложение с 希望:',model:'我希望爸爸妈妈身体健康。 — Надеюсь, родители будут здоровы.'},
+ {k:'s3',label:'Предложение с 在:',model:'妹妹在装饰圣诞树。 — Сестра сейчас наряжает ёлку.'},
+ {k:'s4',label:'Предложение с 一起 (или 了):',model:'我们一起堆雪人。 / 我收到了一个礼物。'},
+ {k:'c1',label:'Текст твоей открытки (亲爱的… 祝你… 你的朋友…):',model:'亲爱的妈妈：新年快乐！祝你身体健康，天天开心！你的朋友：小明'},
+ {k:'q1',label:'小明和妹妹上午做了什么？',model:'他们上午一起装饰圣诞树，还挂了彩灯。'},
+ {k:'q2',label:'小明收到了什么礼物？',model:'小明收到了一本新书。'},
+ {k:'q3',label:'小明的新年愿望是什么？',model:'他的新年愿望是天天开心，好好学习中文。'}
+];
+
+/* ================= UTILS ================= */
+const $=(s,r)=> (r||document).querySelector(s);
+const $$=(s,r)=> Array.prototype.slice.call((r||document).querySelectorAll(s));
+function h(html){const t=document.createElement('template'); t.innerHTML=html.trim(); return t.content.firstElementChild;}
+function shuffle(a){a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); const t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function normP(s){return String(s).toLowerCase().replace(/[\s'’·\-]/g,'').replace(/[0-9]/g,'')
+ .replace(/[āáǎà]/g,'a').replace(/[ēéěè]/g,'e').replace(/[īíǐì]/g,'i').replace(/[ōóǒò]/g,'o')
+ .replace(/[ūúǔù]/g,'u').replace(/[ǖǘǚǜü]/g,'u').replace(/v/g,'u');}
+function toast(msg){const t=h('<div class="toast">'+esc(msg)+'</div>'); $('#toasts').appendChild(t); setTimeout(()=>{t.style.opacity='0'; t.style.transition='opacity .4s'; setTimeout(()=>t.remove(),400);},2400);}
+
+/* ================= STATE ================= */
+const KEY='cny-lesson-v1';
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){S={};}
+S=Object.assign({stars:0,time:2700,step:0,known:[],found:[],greeted:[],greetBonus:false,
+ hwChecks:{},hwTexts:{},wishes:{},goals:['','',''],card:{name:'',wish:'',from:''},
+ wishSaved:false,cardSaved:false,qaDone:[],sound:true},S);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+/* ================= AUDIO ================= */
+let zhVoice=null;
+function pickVoice(){try{const vs=speechSynthesis.getVoices(); zhVoice=vs.find(v=>/zh[-_]CN/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang))||null;}catch(e){}}
+if('speechSynthesis' in window){pickVoice(); speechSynthesis.onvoiceschanged=pickVoice;}
+function speak(text){
+ if(!S.sound) return;
+ if(!('speechSynthesis' in window)){toast('Озвучка не поддерживается браузером');return;}
+ try{const u=new SpeechSynthesisUtterance(text); u.lang='zh-CN'; u.rate=0.82; if(zhVoice)u.voice=zhVoice;
+ speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){}
+}
+function spkBtn(text){const b=h('<button class="spk" title="Прослушать">🔊</button>'); b.addEventListener('click',e=>{e.stopPropagation(); speak(text);}); return b;}
+
+/* ================= HEADER ================= */
+function updHeader(){$('#stars').textContent=S.stars; $('#sndBtn').textContent=S.sound?'🔊':'';}
+function star(n,msg){S.stars+=n; save(); updHeader(); toast(msg||('+'+n+' ⭐'));}
+$('#sndBtn').addEventListener('click',()=>{S.sound=!S.sound; save(); updHeader(); toast(S.sound?'Звук включён':'Звук выключен');});
+$('#resetBtn').addEventListener('click',()=>{if(confirm('Сбросить весь прогресс урока?')){localStorage.removeItem(KEY); location.reload();}});
+
+/* timer */
+let timerInt=null;
+function fmt(t){const m=Math.floor(t/60),s=t%60; return (m<10?'0':'')+m+':'+(s<10?'0':'')+s;}
+function updTimer(){const el=$('#timer'); el.textContent=fmt(S.time); el.classList.toggle('low',S.time>0&&S.time<=300);}
+function pauseTimer(){if(timerInt){clearInterval(timerInt);timerInt=null;} $('#timerBtn').textContent='▶';}
+function startTimer(){if(timerInt||S.time<=0)return; $('#timerBtn').textContent='⏸';
+ timerInt=setInterval(()=>{S.time--; updTimer(); if(S.time%15===0)save();
+  if(S.time<=0){pauseTimer(); save(); toast('⏰ 45 минут прошли! Открой «Домашнее задание» 📝');}},1000);}
+$('#timerBtn').addEventListener('click',()=>{timerInt?pauseTimer():startTimer();});
+$('#startLesson').addEventListener('click',()=>{startTimer(); toast('Урок начался! 加油！💪'); $('#stepPills').scrollIntoView({behavior:'smooth'});});
+
+/* snow & lights */
+(function(){
+ const L=$('#lights'); for(let i=0;i<26;i++)L.appendChild(h('<span class="bulb"></span>'));
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const flakes=['❄','❅','❆','•'];
+ for(let i=0;i<28;i++){const f=h('<span class="snowflake">'+flakes[i%4]+'</span>');
+  f.style.left=Math.random()*100+'vw'; f.style.fontSize=(8+Math.random()*14)+'px';
+  f.style.animationDuration=(9+Math.random()*14)+'s'; f.style.animationDelay=(-Math.random()*20)+'s';
+  f.style.opacity=(0.35+Math.random()*0.5); document.body.appendChild(f);}
+})();
+
+/* ================= TABS ================= */
+const rendered={lesson:true,cards:false,gram:false,hw:false};
+function showTab(id){
+ $$('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+ $$('.panel').forEach(p=>p.classList.toggle('active',p.id==='tab-'+id));
+ if(!rendered[id]){
+  if(id==='cards')mountCards($('#cardsMount'));
+  if(id==='gram')mountGrammar($('#gramMount'));
+  if(id==='hw')mountHW($('#hwMount'));
+  rendered[id]=true;
+ }
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+$$('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+
+/* ================= FLASHCARDS COMPONENT ================= */
+function mountCards(root){
+ root.innerHTML='';
+ const bar=h('<div class="modebar"></div>');
+ const body=h('<div></div>');
+ root.append(bar,body);
+ const modes=[['cards','🃏 Карточки'],['quiz','❓ Тест'],['pairs','🧩 Пары'],['pinyin','⌨️ Пиньинь']];
+ let mode='cards';
+ modes.forEach(m=>{
+  const b=h('<button class="modebtn'+(m[0]===mode?' active':'')+'">'+m[1]+'</button>');
+  b.addEventListener('click',()=>{mode=m[0]; $$('.modebtn',bar).forEach(x=>x.classList.remove('active')); b.classList.add('active'); render();});
+  bar.appendChild(b);
+ });
+ function render(){body.innerHTML=''; if(mode==='cards')viewCards(); if(mode==='quiz')viewQuiz(); if(mode==='pairs')viewPairs(); if(mode==='pinyin')viewPinyin();}
+
+ /* --- flip cards --- */
+ let idx=0, order=WORDS.map((w,i)=>i);
+ function viewCards(){
+  const w=WORDS[order[idx]];
+  const stage=h('<div class="fc-stage"></div>');
+  const flip=h('<div class="flip" title="Нажми, чтобы перевернуть"><div class="flip-in">'+
+   '<div class="face front"><div class="em">'+w.em+'</div><div class="w zh">'+w.zh+'</div><div style="font-size:.8rem;color:#a08a68">нажми, чтобы перевернуть</div></div>'+
+   '<div class="face back"><div class="p">'+w.py+'</div><div class="r">'+w.ru+'</div>'+
+   '<div class="ex"><span class="zh">'+w.ex[0]+'</span><br><span class="py">'+w.ex[1]+'</span><br>'+w.ex[2]+'</div></div></div></div>');
+  const sp=spkBtn(w.zh); sp.style.position='absolute'; sp.style.top='10px'; sp.style.right='10px'; sp.style.zIndex=5;
+  flip.appendChild(sp);
+  flip.addEventListener('click',()=>flip.classList.toggle('flipped'));
+  const prog=h('<div class="fc-prog">'+(idx+1)+' / '+WORDS.length+' · выучено: '+S.known.length+'/12</div>');
+  const ctrl=h('<div class="fc-ctrl"></div>');
+  const prev=h('<button class="btn ghost small">←</button>');
+  const next=h('<button class="btn small">→</button>');
+  const shuf=h('<button class="btn ghost small">🔀 Перемешать</button>');
+  prev.addEventListener('click',()=>{idx=(idx-1+order.length)%order.length; viewCards();});
+  next.addEventListener('click',()=>{idx=(idx+1)%order.length; viewCards();});
+  shuf.addEventListener('click',()=>{order=shuffle(order); idx=0; viewCards();});
+  ctrl.append(prev,next,shuf);
+  const kb=h('<div class="knowbar"></div>');
+  const know=h('<button class="btn small">✅ Знаю</button>');
+  const rep=h('<button class="btn ghost small">🔁 Повторить</button>');
+  know.addEventListener('click',()=>{if(S.known.indexOf(w.zh)<0){S.known.push(w.zh); save(); star(1,'Слово выучено! +1 ⭐');} idx=(idx+1)%order.length; viewCards();});
+  rep.addEventListener('click',()=>{S.known=S.known.filter(x=>x!==w.zh); save(); idx=(idx+1)%order.length; viewCards();});
+  kb.append(know,rep);
+  stage.append(flip,prog,ctrl,kb);
+  body.appendChild(stage);
+ }
+
+ /* --- quiz --- */
+ function viewQuiz(){
+  let qo=shuffle(WORDS), qi=0, score=0;
+  function q(){
+   body.innerHTML='';
+   if(qi>=qo.length){
+    body.appendChild(h('<div class="bigscore">Результат: '+score+' / '+qo.length+' '+(score===qo.length?'🏆 太棒了！':'👍')+'</div>'));
+    const again=h('<div class="fc-ctrl"><button class="btn small">🔁 Ещё раз</button></div>');
+    again.firstChild.addEventListener('click',viewQuiz); body.appendChild(again); return;
+   }
+   const w=qo[qi], ru2zh=qi%2===0;
+   const wrap=h('<div class="cardbox"></div>');
+   wrap.appendChild(h('<div class="fc-prog" style="margin-bottom:8px">Вопрос '+(qi+1)+'/'+qo.length+' · счёт '+score+'</div>'));
+   wrap.appendChild(h('<div class="qprompt">'+(ru2zh?(w.em+' '+w.ru):('<span class="zh">'+w.zh+'</span>'))+'</div>'));
+   const others=shuffle(WORDS.filter(x=>x.zh!==w.zh)).slice(0,3);
+   const opts=shuffle([w].concat(others));
+   opts.forEach(o=>{
+    const b=h('<button class="quizopt">'+(ru2zh?('<span class="zh">'+o.zh+'</span> <span class="py">'+o.py+'</span>'):o.ru)+'</button>');
+    b.addEventListener('click',()=>{
+     $$('.quizopt',wrap).forEach(x=>x.disabled=true);
+     if(o.zh===w.zh){b.classList.add('ok'); score++; star(1); speak(w.zh);}
+     else{b.classList.add('bad'); $$('.quizopt',wrap).forEach(x=>{if(x.textContent.indexOf(ru2zh?w.zh:w.ru)>=0)x.classList.add('ok');});}
+     const nx=h('<div class="fc-ctrl" style="margin-top:10px"><button class="btn small">Дальше →</button></div>');
+     nx.firstChild.addEventListener('click',()=>{qi++; q();}); wrap.appendChild(nx);
+    });
+    wrap.appendChild(b);
+   });
+   body.appendChild(wrap);
+  }
+  q();
+ }
+
+ /* --- pairs --- */
+ function viewPairs(){
+  let pool=shuffle(WORDS), round=0;
+  function r(){
+   body.innerHTML='';
+   const ws=pool.slice(round*6,round*6+6);
+   body.appendChild(h('<div class="fc-prog" style="margin-bottom:10px">Раунд '+(round+1)+'/2 · соедини слово и перевод</div>'));
+   const grid=h('<div class="pairs"></div>');
+   const left=h('<div></div>'), right=h('<div></div>');
+   let selL=null, selR=null, done=0, lock=false;
+   function tryMatch(){
+    if(!selL||!selR||lock)return;
+    const a=selL, b=selR; selL=null; selR=null;
+    if(a.dataset.zh===b.dataset.zh){
+     a.classList.remove('sel'); b.classList.remove('sel'); a.classList.add('done'); b.classList.add('done');
+     a.disabled=true; b.disabled=true; done++; star(1); speak(a.dataset.zh);
+     if(done===ws.length){
+      const nx=h('<div class="fc-ctrl" style="margin-top:12px"><button class="btn small">'+(round===0?'Раунд 2 →':'🏆 Готово! Ещё раз')+'</button></div>');
+      nx.firstChild.addEventListener('click',()=>{if(round===0){round=1; r();}else viewPairs();});
+      body.appendChild(nx);
+     }
+    }else{
+     lock=true; a.classList.add('shake'); b.classList.add('shake');
+     setTimeout(()=>{a.classList.remove('shake','sel'); b.classList.remove('shake','sel'); lock=false;},450);
+    }
+   }
+   shuffle(ws).forEach(w=>{
+    const b=h('<button class="pairbtn" data-zh="'+w.zh+'"><span class="zh">'+w.zh+'</span></button>');
+    b.addEventListener('click',()=>{if(b.classList.contains('done'))return; if(selL)selL.classList.remove('sel'); selL=b; b.classList.add('sel'); tryMatch();});
+    left.appendChild(b);
+   });
+   shuffle(ws).forEach(w=>{
+    const b=h('<button class="pairbtn" data-zh="'+w.zh+'">'+w.ru+'</button>');
+    b.addEventListener('click',()=>{if(b.classList.contains('done'))return; if(selR)selR.classList.remove('sel'); selR=b; b.classList.add('sel'); tryMatch();});
+    right.appendChild(b);
+   });
+   grid.append(left,right); body.appendChild(grid);
+  }
+  r();
+ }
+
+ /* --- pinyin typing --- */
+ function viewPinyin(){
+  let po=shuffle(WORDS), pi=0, score=0;
+  function q(){
+   body.innerHTML='';
+   if(pi>=po.length){
+    body.appendChild(h('<div class="bigscore">Пиньинь: '+score+' / '+po.length+' '+(score===po.length?'🏆':'👍')+'</div>'));
+    const again=h('<div class="fc-ctrl"><button class="btn small">🔁 Ещё раз</button></div>');
+    again.firstChild.addEventListener('click',viewPinyin); body.appendChild(again); return;
+   }
+   const w=po[pi];
+   const wrap=h('<div class="cardbox" style="text-align:center"></div>');
+   wrap.appendChild(h('<div class="fc-prog">'+(pi+1)+'/'+po.length+' · счёт '+score+'</div>'));
+   wrap.appendChild(h('<div class="qprompt">'+w.em+' <span class="zh">'+w.zh+'</span><div style="font-size:.95rem;color:#8a7658">'+w.ru+'</div></div>'));
+   const inp=h('<input type="text" placeholder="Введи пиньинь: xinnian / xin1nian2 / xīnnián" autocomplete="off">');
+   const row=h('<div class="fc-ctrl" style="margin-top:10px"></div>');
+   const check=h('<button class="btn small">Проверить</button>');
+   const hint=h('<button class="btn ghost small">💡 Подсказка</button>');
+   const fb=h('<div style="margin-top:10px;font-weight:800"></div>');
+   function doCheck(){
+    if(inp.disabled)return;
+    const ok=normP(inp.value)===normP(w.py);
+    inp.disabled=true; check.disabled=true;
+    if(ok){score++; star(1); fb.innerHTML='<span class="ok-t">✅ Верно!</span> <span class="py">'+w.py+'</span>'; speak(w.zh);}
+    else fb.innerHTML='<span class="bad-t">✗ Правильно:</span> <span class="py">'+w.py+'</span>';
+    const nx=h('<button class="btn small">Дальше →</button>');
+    nx.addEventListener('click',()=>{pi++; q();}); row.appendChild(nx);
+   }
+   check.addEventListener('click',doCheck);
+   hint.addEventListener('click',()=>{inp.value=w.py.slice(0,Math.max(2,Math.ceil(w.py.length/3))); inp.focus();});
+   inp.addEventListener('keydown',e=>{if(e.key==='Enter')doCheck();});
+   row.append(check,hint); wrap.append(inp,row,fb); body.appendChild(wrap); inp.focus();
+  }
+  q();
+ }
+ render();
+}
+
+/* ================= GRAMMAR COMPONENT ================= */
+function mountGrammar(root){
+ root.innerHTML='';
+ GRAM.forEach((g,gi)=>{
+  const item=h('<div class="gramitem'+(gi===0?' open':'')+'"></div>');
+  const head=h('<button class="ghead"><span>'+(gi+1)+'</span><span>'+g.t+'</span><span class="arr">▶</span></button>');
+  head.addEventListener('click',()=>item.classList.toggle('open'));
+  const body=h('<div class="gbody"></div>');
+  body.appendChild(h('<div class="formula">'+g.f+'</div>'));
+  body.appendChild(h('<p style="margin-bottom:10px">'+g.e+'</p>'));
+  g.ex.forEach(ex=>{
+   const r=h('<div class="exrow"><div style="flex:1"><div class="zh">'+ex[0]+'</div><div class="py">'+ex[1]+'</div><div class="ru">'+ex[2]+'</div></div></div>');
+   r.appendChild(spkBtn(ex[0])); body.appendChild(r);
+  });
+  g.d.forEach((d,di)=>{
+   const dr=h('<div class="drill"><div class="q">✏️ '+d.q+'</div></div>');
+   const opts=shuffle(d.o.map((t,i)=>({t:t,ok:i===d.a})));
+   opts.forEach(o=>{
+    const b=h('<button class="opt">'+esc(o.t)+'</button>');
+    b.addEventListener('click',()=>{
+     if(dr.dataset.done)return; dr.dataset.done='1';
+     $$('.opt',dr).forEach(x=>{x.disabled=true;});
+     if(o.ok){b.classList.add('ok'); star(1);}
+     else{b.classList.add('bad'); $$('.opt',dr).forEach(x=>{if(x.textContent===d.o[d.a])x.classList.add('ok');});}
+     dr.appendChild(h('<div class="why" style="margin-top:6px">💡 '+d.w+'</div>'));
+    });
+    dr.appendChild(b);
+   });
+   body.appendChild(dr);
+  });
+  item.append(head,body); root.appendChild(item);
+ });
+}
+
+/* ================= LESSON STEPS ================= */
+const STEPS=[
+ {t:'Разминка · пожелания',m:3,tip:'Попроси ученика повторить каждое пожелание вслух 2–3 раза, нажать 🔊 и выбрать любимое.',mount:mountWarm},
+ {t:'Слова · карточки',m:8,tip:'3 мин — карточки, 3 мин — «Тест», 2 мин — «Пиньинь». Цель: все 12 слов отмечены «Знаю».',mount:mountWordsStep},
+ {t:'Чтение · 快乐的新年',m:8,tip:'Читайте по предложениям вслух. Пиньинь и перевод включай только для проверки. Затем задания.',mount:mountReading},
+ {t:'Грамматика · 6 правил',m:8,tip:'Объясни правило по-русски и сразу реши 2 мини-вопроса. Не углубляйся в исключения.',mount:mountGramStep},
+ {t:'Практика · пишем и говорим',m:10,tip:'Если иероглифы писать сложно — ученик диктует, а ты помогаешь, или пишите пиньинем.',mount:mountPractice},
+ {t:'Игра · поиск слов',m:5,tip:'Игра на время: найди все 12 слов за 5 минут. Клик — начало слова, второй клик — конец.',mount:mountHunt},
+ {t:'Итоги · что дальше',m:3,tip:'Похвали за звёзды, подведи итог и открой вкладку «Домашнее задание».',mount:mountWrap}
+];
+function renderPills(){
+ const p=$('#stepPills'); p.innerHTML='';
+ STEPS.forEach((s,i)=>{
+  const b=h('<button class="step-pill'+(i===S.step?' active':'')+'">'+(i+1)+' '+s.t.split('·')[0].trim()+' <small>'+s.m+'′</small></button>');
+  b.addEventListener('click',()=>goStep(i)); p.appendChild(b);
+ });
+}
+function goStep(i){
+ S.step=Math.max(0,Math.min(STEPS.length-1,i)); save(); renderPills();
+ const body=$('#stepBody'); body.innerHTML='';
+ const s=STEPS[S.step];
+ body.appendChild(h('<div class="ribbon">'+(S.step+1)+'. '+s.t+' <small style="color:#8a7658">· '+s.m+' мин</small></div>'));
+ body.appendChild(h('<div class="tip"><b>Подсказка:</b> '+s.tip+'</div>'));
+ const wrap=h('<div></div>'); body.appendChild(wrap); s.mount(wrap);
+ $('#prevStep').disabled=S.step===0;
+ $('#nextStep').textContent=S.step===STEPS.length-1?'К домашке 📝':'Дальше →';
+}
+$('#prevStep').addEventListener('click',()=>goStep(S.step-1));
+$('#nextStep').addEventListener('click',()=>{if(S.step===STEPS.length-1)showTab('hw'); else goStep(S.step+1);});
+
+/* --- step 1 warm-up --- */
+function mountWarm(root){
+ const date=h('<div class="cardbox row"><div style="flex:1"><div class="zh" style="font-size:1.3rem;font-weight:700">今天是十二月三十一日。</div><div class="py">Jīntiān shì shí’èr yuè sānshíyī rì.</div><div style="font-size:.9rem;color:#6d5b45">Сегодня 31 декабря. Скажи вслух: какого числа сегодня?</div></div></div>');
+ date.appendChild(spkBtn('今天是十二月三十一日。')); root.appendChild(date);
+ root.appendChild(h('<div class="ribbon">🧧 Новогодние пожелания · повтори вслух</div>'));
+ const grid=h('<div class="greet-grid"></div>');
+ GREET.forEach(g=>{
+  const c=h('<div class="greet'+(S.greeted.indexOf(g.zh)>=0?' done':'')+'"><div><div class="zh">'+g.zh+'</div><div class="py">'+g.py+'</div><div class="ru">'+g.ru+'</div></div></div>');
+  c.appendChild(spkBtn(g.zh));
+  const mk=h('<button class="btn ghost small mark">'+(S.greeted.indexOf(g.zh)>=0?'✓':'Повторил')+'</button>');
+  mk.addEventListener('click',()=>{
+   if(S.greeted.indexOf(g.zh)<0){S.greeted.push(g.zh); save(); c.classList.add('done'); mk.textContent='✓';
+    if(S.greeted.length===GREET.length&&!S.greetBonus){S.greetBonus=true; star(3,'Все пожелания повторены! +3 ⭐');}}
+  });
+  c.appendChild(mk); grid.appendChild(c);
+ });
+ root.appendChild(grid);
+ root.appendChild(h('<div class="ribbon" style="margin-top:16px">❓ Проверь себя</div>'));
+ const quiz=h('<div class="cardbox"><div class="q" style="font-weight:800;margin-bottom:8px">Как пожелать «Здоровья!»?</div></div>');
+ shuffle(['身体健康','天天开心','新年快乐','学习进步']).forEach(t=>{
+  const b=h('<button class="quizopt zh">'+t+'</button>');
+  b.addEventListener('click',()=>{
+   if(quiz.dataset.done)return; quiz.dataset.done='1';
+   $$('.quizopt',quiz).forEach(x=>{x.disabled=true; if(x.textContent==='身体健康')x.classList.add('ok');});
+   if(t==='身体健康'){b.classList.add('ok'); star(1); speak(t);} else b.classList.add('bad');
+  });
+  quiz.appendChild(b);
+ });
+ root.appendChild(quiz);
+}
+
+/* --- step 2 words --- */
+function mountWordsStep(root){mountCards(root);}
+
+/* --- step 3 reading --- */
+function mountReading(root){
+ let showPy=false, showRu=false;
+ const bar=h('<div class="togglebar"><label><input type="checkbox" id="tgPy"> показать пиньинь</label><label><input type="checkbox" id="tgRu"> показать перевод</label></div>');
+ const lines=h('<div></div>');
+ const all=h('<button class="btn ghost small" style="margin-bottom:12px">🔊 Озвучить весь текст</button>');
+ all.addEventListener('click',()=>speak(READ.map(r=>r.zh).join('')));
+ function drawLines(){
+  lines.innerHTML='';
+  READ.forEach(r=>{
+   const d=h('<div class="readline"><div style="flex:1"><div class="zh">'+r.zh+'</div>'+
+    (showPy?'<div class="py">'+r.py+'</div>':'')+(showRu?'<div style="font-size:.88rem;color:#6d5b45">'+r.ru+'</div>':'')+'</div></div>');
+   d.appendChild(spkBtn(r.zh)); lines.appendChild(d);
+  });
+ }
+ $('#tgPy',bar).addEventListener('change',e=>{showPy=e.target.checked; drawLines();});
+ $('#tgRu',bar).addEventListener('change',e=>{showRu=e.target.checked; drawLines();});
+ drawLines(); root.append(bar,all,lines);
+
+ root.appendChild(h('<div class="ribbon">✅❌ Верно или неверно? · 判断对错</div>'));
+ TF.forEach(t=>{
+  const row=h('<div class="tfrow"><div class="zh">'+t.s+'</div></div>');
+  const yes=h('<button class="tfbtn">对 · верно</button>'), no=h('<button class="tfbtn">错 · неверно</button>');
+  function ans(val,btn){
+   if(row.dataset.done)return; row.dataset.done='1'; yes.disabled=true; no.disabled=true;
+   const ok=val===t.a;
+   btn.classList.add(ok?'ok':'bad');
+   if(ok)star(1); else (t.a?yes:no).classList.add('ok');
+   row.appendChild(h('<div class="why">💡 '+t.why+'</div>'));
+  }
+  yes.addEventListener('click',()=>ans(true,yes)); no.addEventListener('click',()=>ans(false,no));
+  row.append(yes,no); root.appendChild(row);
+ });
+
+ root.appendChild(h('<div class="ribbon">🔢 Расставь по порядку · 排一排</div>'));
+ root.appendChild(h('<p class="sub">Нажимай картинки в порядке событий текста: утро → день → вечер → ночь.</p>'));
+ const og=h('<div class="ordergrid"></div>');
+ const tiles=shuffle(ORDER); let count=0; const assigned={};
+ tiles.forEach((o,i)=>{
+  const t=h('<button class="ordertile"><span class="em">'+o.em+'</span><span class="zh">'+o.zh+'</span><div style="font-size:.78rem;color:#8a7658">'+o.ru+'</div></button>');
+  t.addEventListener('click',()=>{
+   if(assigned[i])return; count++; assigned[i]=count;
+   t.appendChild(h('<span class="num">'+count+'</span>'));
+  });
+  og.appendChild(t);
+ });
+ root.appendChild(og);
+ const octrl=h('<div class="row" style="margin-top:10px"></div>');
+ const ocheck=h('<button class="btn small">Проверить</button>');
+ const oreset=h('<button class="btn ghost small">Сброс</button>');
+ ocheck.addEventListener('click',()=>{
+  if(count<4){toast('Сначала пронумеруй все 4 картинки');return;}
+  const ok=tiles.every((o,i)=>assigned[i]===o.n);
+  if(ok){star(2,'Порядок верный! +2 ⭐'); speak('装饰圣诞树，堆雪人，收礼物，看烟花');}
+  else{og.classList.add('shake'); setTimeout(()=>og.classList.remove('shake'),450); toast('Пока не так. Вспомни: утро → день → вечер → ночь');}
+ });
+ oreset.addEventListener('click',()=>{count=0; for(const k in assigned)delete assigned[k]; $$('.num',og).forEach(n=>n.remove());});
+ octrl.append(ocheck,oreset); root.appendChild(octrl);
+
+ root.appendChild(h('<div class="ribbon">💬 Ответь полными предложениями · 回答问题</div>'));
+ QA.forEach((q,qi)=>{
+  const box=h('<div class="cardbox"><div class="zh" style="font-weight:700;font-size:1.1rem">'+(qi+1)+'. '+q.q+'</div><div style="font-size:.85rem;color:#8a7658;margin-bottom:8px">'+q.ru+'</div></div>');
+  const ta=h('<textarea placeholder="Твой ответ по-китайски…"></textarea>'); box.appendChild(ta);
+  const row=h('<div class="row" style="margin-top:8px"></div>');
+  const show=h('<button class="btn ghost small">👀 Образец ответа</button>');
+  const self=h('<label style="font-size:.85rem;font-weight:700;display:flex;gap:6px;align-items:center"><input type="checkbox" '+(S.qaDone.indexOf(qi)>=0?'checked':'')+'> ответил вслух</label>');
+  $('input',self).addEventListener('change',e=>{
+   if(e.target.checked&&S.qaDone.indexOf(qi)<0){S.qaDone.push(qi); save(); star(1);}
+  });
+  show.addEventListener('click',()=>{
+   if($('.model',box))return;
+   const m=h('<div class="model"><span class="zh">'+q.m+'</span><br><span class="py">'+q.mp+'</span><br>'+q.mr+'</div>');
+   m.appendChild(spkBtn(q.m)); box.appendChild(m);
+  });
+  row.append(show,self); box.appendChild(row); root.appendChild(box);
+ });
+}
+
+/* --- step 4 grammar --- */
+function mountGramStep(root){mountGrammar(root);}
+
+/* --- step 5 practice --- */
+function mountPractice(root){
+ /* A matching */
+ root.appendChild(h('<div class="ribbon">🔗 Соедини глагол и слово</div>'));
+ const mroot=h('<div></div>'); root.appendChild(mroot);
+ let round=0;
+ function drawMatch(){
+  mroot.innerHTML='';
+  const R=MATCH[round];
+  mroot.appendChild(h('<p class="sub">'+R.title+'</p>'));
+  const grid=h('<div class="matchwrap"></div>');
+  const L=h('<div></div>'), Rt=h('<div></div>');
+  let sL=null,sR=null,done=0,lock=false;
+  function tryM(){
+   if(!sL||!sR||lock)return; const a=sL,b=sR; sL=null;sR=null;
+   if(a.dataset.i===b.dataset.i){
+    a.classList.remove('sel'); b.classList.remove('sel'); a.classList.add('done'); b.classList.add('done');
+    a.disabled=true;b.disabled=true; done++; star(1);
+    const p=R.pairs[+a.dataset.i]; speak(p.v+p.n);
+    if(done===R.pairs.length){
+     const nx=h('<div class="row" style="margin-top:10px"><button class="btn small">'+(round===0?'Раунд 2 →':'✅ Готово!')+'</button></div>');
+     nx.firstChild.addEventListener('click',()=>{if(round===0){round=1;drawMatch();}});
+     mroot.appendChild(nx);
+    }
+   }else{lock=true;a.classList.add('shake');b.classList.add('shake');
+    setTimeout(()=>{a.classList.remove('shake','sel');b.classList.remove('shake','sel');lock=false;},450);}
+  }
+  R.pairs.forEach((p,i)=>{
+   const b=h('<button class="pairbtn" data-i="'+i+'" title="'+p.vr+'"><span class="zh">'+p.v+'</span> <span class="py">'+p.vp+'</span></button>');
+   b.addEventListener('click',()=>{if(b.disabled)return; if(sL)sL.classList.remove('sel'); sL=b;b.classList.add('sel');tryM();});
+   L.appendChild(b);
+  });
+  shuffle(R.pairs.map((p,i)=>({p:p,i:i}))).forEach(o=>{
+   const b=h('<button class="pairbtn" data-i="'+o.i+'" title="'+o.p.nr+'"><span class="zh">'+o.p.n+'</span> <span class="py">'+o.p.np+'</span></button>');
+   b.addEventListener('click',()=>{if(b.disabled)return; if(sR)sR.classList.remove('sel'); sR=b;b.classList.add('sel');tryM();});
+   Rt.appendChild(b);
+  });
+  grid.append(L,Rt); mroot.appendChild(grid);
+ }
+ drawMatch();
+
+ /* B unscramble */
+ root.appendChild(h('<div class="ribbon">🧩 Собери предложение · 排一排，写句子</div>'));
+ UNSCR.forEach(u=>{
+  const box=h('<div class="cardbox"></div>');
+  const ansLine=h('<div class="answerline"></div>');
+  const pool=h('<div class="uchips"></div>');
+  let placed=[];
+  function draw(){
+   ansLine.innerHTML=''; pool.innerHTML='';
+   placed.forEach((pi,pos)=>{
+    const c=h('<button class="uchip">'+u.parts[pi]+'</button>');
+    c.addEventListener('click',()=>{placed.splice(pos,1); draw();});
+    ansLine.appendChild(c);
+   });
+   u.parts.forEach((p,i)=>{
+    if(placed.indexOf(i)>=0)return;
+    const c=h('<button class="uchip">'+p+'</button>');
+    c.addEventListener('click',()=>{placed.push(i); draw();});
+    pool.appendChild(c);
+   });
+  }
+  draw();
+  const row=h('<div class="row"></div>');
+  const check=h('<button class="btn small">Проверить</button>');
+  const reset=h('<button class="btn ghost small">Сброс</button>');
+  const fb=h('');
+  check.addEventListener('click',()=>{
+   const s=placed.map(i=>u.parts[i]).join('');
+   if(s===u.ans){
+    star(2,'Предложение верное! +2 ⭐'); speak(u.ans+'。');
+    if(!$('.model',box))box.appendChild(h('<div class="model"><span class="zh">'+u.ans+'。</span> <span class="py">'+u.py+'</span><br>'+u.ru+'</div>'));
+   }else{ansLine.classList.add('shake'); setTimeout(()=>ansLine.classList.remove('shake'),450); toast('Пока не так — вспомни порядок слов из грамматики');}
+  });
+  reset.addEventListener('click',()=>{placed=[]; draw();});
+  row.append(check,reset); box.append(ansLine,pool,row); root.appendChild(box);
+ });
+
+ /* C wishes */
+ root.appendChild(h('<div class="ribbon">🌠 Мои новогодние желания · 我的新年愿望</div>'));
+ const wbox=h('<div class="cardbox"></div>');
+ let lastInput=null;
+ WISHES.forEach(w=>{
+  const r=h('<div class="wishrow"><span class="start zh">'+w.start+'</span></div>');
+  const inp=h('<input type="text" placeholder="'+w.ru+'" value="'+esc(S.wishes[w.k]||'')+'">');
+  inp.addEventListener('focus',()=>lastInput=inp);
+  inp.addEventListener('input',()=>{S.wishes[w.k]=inp.value; save();});
+  r.appendChild(inp); r.appendChild(h('<span class="zh" style="font-weight:700">。</span>'));
+  wbox.appendChild(r);
+ });
+ wbox.appendChild(h('<div style="font-weight:800;margin:8px 0 4px">词语提示 · нажми слово, чтобы вставить:</div>'));
+ const bank=h('<div class="bank"></div>');
+ BANK.forEach(b=>{
+  const c=h('<button class="bankchip">'+b+'</button>');
+  c.addEventListener('click',()=>{const t=lastInput||$('input',wbox); t.value=(t.value?t.value+' ':'')+b; t.dispatchEvent(new Event('input')); t.focus();});
+  bank.appendChild(c);
+ });
+ wbox.appendChild(bank);
+ wbox.appendChild(h('<div style="font-weight:800;margin:10px 0 6px">🎯 Мои три цели · 我的三个新年目标</div>'));
+ for(let i=0;i<3;i++){
+  const r=h('<div class="wishrow"><span class="start zh">目标'+['一','二','三'][i]+'：</span></div>');
+  const inp=h('<input type="text" placeholder="например: 多看书 / 学好中文" value="'+esc(S.goals[i]||'')+'">');
+  inp.addEventListener('input',()=>{S.goals[i]=inp.value; save();});
+  r.appendChild(inp); wbox.appendChild(r);
+ }
+ const saveB=h('<button class="btn small" style="margin-top:8px">💾 Сохранить желания</button>');
+ saveB.addEventListener('click',()=>{save(); if(!S.wishSaved){S.wishSaved=true; save(); star(2,'Желания записаны! +2 ⭐');} else toast('Сохранено ✓');});
+ wbox.appendChild(saveB); root.appendChild(wbox);
+
+ /* D card */
+ root.appendChild(h('<div class="ribbon">💌 Новогодняя открытка · 制作新年贺卡</div>'));
+ const cbox=h('<div class="cardbox"></div>');
+ const f1=h('<div class="wishrow"><span class="start zh">亲爱的</span></div>');
+ const iName=h('<input type="text" placeholder="кому: 妈妈 / 爸爸 / 朋友…" value="'+esc(S.card.name)+'">');
+ f1.append(iName,h('<span class="zh" style="font-weight:700">：</span>'));
+ const f2=h('<div class="wishrow"><span class="start zh">祝你</span></div>');
+ const iWish=h('<input type="text" placeholder="пожелание: 身体健康，天天开心…" value="'+esc(S.card.wish)+'">');
+ f2.append(iWish,h('<span class="zh" style="font-weight:700">！</span>'));
+ const f3=h('<div class="wishrow"><span class="start zh">你的朋友：</span></div>');
+ const iFrom=h('<input type="text" placeholder="твоё имя" value="'+esc(S.card.from)+'">');
+ f3.appendChild(iFrom);
+ const prev=h('<div class="cardpreview"><span class="corner" style="top:8px;left:10px">🎄</span><span class="corner" style="bottom:8px;right:10px">🎁</span><div id="cpv"></div></div>');
+ function updCard(){
+  S.card={name:iName.value,wish:iWish.value,from:iFrom.value}; save();
+  $('#cpv',prev).innerHTML='亲爱的 '+esc(iName.value||'____')+'：<br>新年快乐！<br>祝你 '+esc(iWish.value||'____')+'！<br>你的朋友：'+esc(iFrom.value||'____');
+ }
+ [iName,iWish,iFrom].forEach(i=>i.addEventListener('input',updCard));
+ updCard();
+ const crow=h('<div class="row" style="margin-top:10px"></div>');
+ const copy=h('<button class="btn small">📋 Скопировать текст открытки</button>');
+ const say=h('<button class="btn ghost small">🔊 Прослушать</button>');
+ copy.addEventListener('click',()=>{
+  const txt='亲爱的'+(iName.value||'____')+'：\n新年快乐！\n祝你'+(iWish.value||'____')+'！\n你的朋友：'+(iFrom.value||'____');
+  function ok(){toast('Открытка скопирована! Отправь её 💌'); if(!S.cardSaved){S.cardSaved=true; save(); star(2,'Открытка готова! +2 ⭐');}}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,()=>{fallback();});
+  else fallback();
+  function fallback(){const t=document.createElement('textarea'); t.value=txt; document.body.appendChild(t); t.select(); try{document.execCommand('copy'); ok();}catch(e){toast('Скопируй текст вручную');} t.remove();}
+ });
+ say.addEventListener('click',()=>speak('亲爱的'+iName.value+'，新年快乐！祝你'+iWish.value+'！'));
+ crow.append(copy,say);
+ cbox.append(f1,f2,f3,prev,crow); root.appendChild(cbox);
+}
+
+/* --- step 6 word hunt --- */
+function findCells(zh){
+ const dirs=[[0,1],[1,0],[1,1],[1,-1],[0,-1],[-1,0],[-1,-1],[-1,1]];
+ for(let r=0;r<9;r++)for(let c=0;c<9;c++){
+  if(GRID[r][c]!==zh[0])continue;
+  for(let d=0;d<dirs.length;d++){
+   const dr=dirs[d][0],dc=dirs[d][1]; let ok=true; const cells=[];
+   for(let k=0;k<zh.length;k++){
+    const rr=r+dr*k, cc=c+dc*k;
+    if(rr<0||rr>8||cc<0||cc>8||GRID[rr][cc]!==zh[k]){ok=false;break;}
+    cells.push([rr,cc]);
+   }
+   if(ok)return cells;
+  }
+ }
+ return null;
+}
+function mountHunt(root){
+ const head=h('<div class="row" style="justify-content:space-between;margin-bottom:10px"><div class="fc-prog" id="huntCount"></div><div class="row"><button class="btn ghost small" id="huntHint">💡 Подсказка</button><button class="btn ghost small" id="huntReset">↺ Заново</button></div></div>');
+ const grid=h('<div class="huntgrid"></div>');
+ const chips=h('<div class="wordchips"></div>');
+ const cells=[];
+ for(let r=0;r<9;r++){cells[r]=[];
+  for(let c=0;c<9;c++){
+   const b=h('<button class="cell" data-r="'+r+'" data-c="'+c+'">'+GRID[r][c]+'</button>');
+   cells[r][c]=b; grid.appendChild(b);
+  }
+ }
+ function markFound(){
+  S.found.forEach(zh=>{const cs=findCells(zh); if(cs)cs.forEach(p=>cells[p[0]][p[1]].classList.add('found'));});
+ }
+ function drawChips(){
+  chips.innerHTML='';
+  WORDS.forEach(w=>chips.appendChild(h('<span class="wchip'+(S.found.indexOf(w.zh)>=0?' found':'')+'">'+w.zh+'</span>')));
+  $('#huntCount',head).textContent='Найдено: '+S.found.length+' / 12';
+ }
+ let anchor=null;
+ grid.addEventListener('click',e=>{
+  const b=e.target.closest('.cell'); if(!b||b.classList.contains('found'))return;
+  const r=+b.dataset.r,c=+b.dataset.c;
+  if(!anchor){anchor=[r,c]; b.classList.add('anchor'); return;}
+  const ar=anchor[0],ac=anchor[1]; cells[ar][ac].classList.remove('anchor');
+  if(ar===r&&ac===c){anchor=null; return;}
+  const dr=r-ar,dc=c-ac;
+  if(!(dr===0||dc===0||Math.abs(dr)===Math.abs(dc))){toast('Слово — по прямой линии (→ ↓ ↘ ↗)'); anchor=null; return;}
+  const steps=Math.max(Math.abs(dr),Math.abs(dc));
+  const sr=dr===0?0:dr/Math.abs(dr), sc=dc===0?0:dc/Math.abs(dc);
+  const line=[]; let str='';
+  for(let k=0;k<=steps;k++){const rr=ar+sr*k,cc=ac+sc*k; line.push(cells[rr][cc]); str+=GRID[rr][cc];}
+  const rev=str.split('').reverse().join('');
+  const w=WORDS.find(w=>(w.zh===str||w.zh===rev)&&S.found.indexOf(w.zh)<0);
+  anchor=null;
+  if(w){
+   S.found.push(w.zh); save(); line.forEach(x=>x.classList.add('found')); drawChips(); star(2,'Найдено: '+w.zh+' '+w.py+' · +2 ⭐'); speak(w.zh);
+   if(S.found.length===12)star(5,'🏆 Все 12 слов найдены! +5 ⭐');
+  }else{
+   line.forEach(x=>x.classList.add('bad')); setTimeout(()=>line.forEach(x=>x.classList.remove('bad')),450);
+  }
+ });
+ $('#huntHint',head).addEventListener('click',()=>{
+  const w=WORDS.find(w=>S.found.indexOf(w.zh)<0); if(!w){toast('Все слова уже найдены! 🏆');return;}
+  const cs=findCells(w.zh); if(cs){const b=cells[cs[0][0]][cs[0][1]]; b.classList.add('hint'); setTimeout(()=>b.classList.remove('hint'),1600); toast('Подсказка: ищи «'+w.ru+'»');}
+ });
+ $('#huntReset',head).addEventListener('click',()=>{if(confirm('Начать поиск заново?')){S.found=[]; save(); $$('.cell',grid).forEach(x=>x.classList.remove('found','anchor')); anchor=null; drawChips();}});
+ markFound(); drawChips();
+ root.append(head,grid,chips);
+}
+
+/* --- step 7 wrap --- */
+function mountWrap(root){
+ const stats=h('<div class="statgrid">'+
+  '<div class="stat"><div class="n">⭐ '+S.stars+'</div><div class="l">звёзд заработано</div></div>'+
+  '<div class="stat"><div class="n">'+S.known.length+'/12</div><div class="l">слов выучено</div></div>'+
+  '<div class="stat"><div class="n">'+S.found.length+'/12</div><div class="l">слов найдено в игре</div></div>'+
+  '<div class="stat"><div class="n">'+fmt(S.time)+'</div><div class="l">осталось времени</div></div></div>');
+ root.appendChild(stats);
+ const list=h('<div class="cardbox"><div style="font-weight:800;margin-bottom:8px">Сегодня мы:</div>'+
+  '<div>✅ поздоровались по-китайски и выучили 6 пожеланий;</div>'+
+  '<div>✅ познакомились с 12 новогодними словами;</div>'+
+  '<div>✅ прочитали текст «快乐的新年» и ответили на вопросы;</div>'+
+  '<div>✅ разобрали 6 грамматических правил (想 / 希望 / 在 / 一起 / 了 / порядок слов);</div>'+
+  '<div>✅ написали желания, цели и новогоднюю открытку.</div></div>');
+ root.appendChild(list);
+ const row=h('<div class="row"></div>');
+ const b1=h('<button class="btn ghost">🃏 Ещё потренировать слова</button>');
+ b1.addEventListener('click',()=>showTab('cards'));
+ const b2=h('<button class="btn red">📝 Открыть домашнее задание</button>');
+ b2.addEventListener('click',()=>showTab('hw'));
+ row.append(b1,b2); root.appendChild(row);
+ root.appendChild(h('<div class="tip" style="margin-top:14px"><b>太棒了！</b> Отличная работа! Не забудь отправить открытку другу или родным 💌</div>'));
+}
+
+/* ================= HOMEWORK ================= */
+function mountHW(root){
+ root.innerHTML='';
+ function checkTask(id,label,extra){
+  const t=h('<div class="hwtask'+(S.hwChecks[id]?' done':'')+'"><label class="h"><input type="checkbox" '+(S.hwChecks[id]?'checked':'')+'><span>'+label+'</span></label></div>');
+  $('input',t).addEventListener('change',e=>{S.hwChecks[id]=e.target.checked; save(); t.classList.toggle('done',e.target.checked); if(e.target.checked)star(1,'Домашка: пункт выполнен! +1 ⭐');});
+  if(extra)t.appendChild(extra);
+  root.appendChild(t); return t;
+ }
+ function textBlock(k,label,model){
+  const b=h('<div style="margin-bottom:10px"><div style="font-weight:700;font-size:.92rem;margin-bottom:4px">'+label+'</div></div>');
+  const ta=h('<textarea>'+esc(S.hwTexts[k]||'')+'</textarea>');
+  ta.addEventListener('input',()=>{S.hwTexts[k]=ta.value; save();});
+  const show=h('<button class="btn ghost small no-print" style="margin-top:6px">👀 Образец</button>');
+  show.addEventListener('click',()=>{if(!$('.model',b))b.appendChild(h('<div class="model">'+model+'</div>'));});
+  b.append(ta,show); return b;
+ }
+ checkTask('hw1','1. Выучи 12 слов. Во вкладке «Карточки» пройди режимы «Тест» и «Пиньинь» — цель 12/12.');
+ const t2=checkTask('hw2','2. Напиши 3 новогодние цели (目标一 / 二 / 三). Используй 我想… / 我希望…');
+ const b2=h('<div class="body"></div>');
+ HW_TEXTS.slice(0,3).forEach(x=>b2.appendChild(textBlock(x.k,x.label,x.model))); t2.appendChild(b2);
+ const t3=checkTask('hw3','3. Напиши 4 предложения: с 想, с 希望, с 在 и с 一起 (или 了).');
+ const b3=h('<div class="body"></div>');
+ HW_TEXTS.slice(3,7).forEach(x=>b3.appendChild(textBlock(x.k,x.label,x.model))); t3.appendChild(b3);
+ const t4=checkTask('hw4','4. Сделай открытку (конструктор — шаг 5 урока) и отправь её другу или родным. Впиши текст сюда:');
+ const b4=h('<div class="body"></div>'); b4.appendChild(textBlock('c1',HW_TEXTS[7].label,HW_TEXTS[7].model)); t4.appendChild(b4);
+ const t5=checkTask('hw5','5. Ответь письменно на вопросы по тексту, НЕ подглядывая в него:');
+ const b5=h('<div class="body"></div>');
+ HW_TEXTS.slice(8).forEach(x=>b5.appendChild(textBlock(x.k,x.label,x.model))); t5.appendChild(b5);
+ checkTask('hw6','6. Творческое: нарисуй свою ёлку или снеговика и подпиши по-китайски: 圣诞树 / 雪人 / 雪花 ❄️');
+ checkTask('hw7','7. Послушай текст ещё раз (🔊 в шаге 3) и прочитай его вслух 2 раза. 加油！');
+}
+$('#printHW').addEventListener('click',()=>{
+ if(!rendered.hw){mountHW($('#hwMount')); rendered.hw=true;}
+ document.body.classList.add('print-hw');
+ window.print();
+});
+window.addEventListener('afterprint',()=>document.body.classList.remove('print-hw'));
+$('#hwToCards').addEventListener('click',()=>showTab('cards'));
+
+/* ================= INIT ================= */
+updHeader(); updTimer(); renderPills(); goStep(S.step||0);
+})();
+</script>
+</body>
+</html>
